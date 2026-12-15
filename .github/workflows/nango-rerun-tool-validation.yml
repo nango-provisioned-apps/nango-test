@@ -1,0 +1,9 @@
+name: Nango rerun tool validation
+on: [push, workflow_dispatch]
+permissions: {}
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: echo Nango rerun validation
