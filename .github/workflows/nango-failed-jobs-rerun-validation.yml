@@ -1,0 +1,16 @@
+name: Nango failed jobs rerun validation
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  fail-for-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: exit 1
+  dependent:
+    needs: fail-for-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: echo validation
